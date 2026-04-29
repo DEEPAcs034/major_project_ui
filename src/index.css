@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0ea5e9;
+  --color-primary-dark: #0284c7;
+  --color-secondary: #14b8a6;
+  --color-secondary-dark: #0f766e;
+  --color-accent: #3b82f6;
+  
+  --color-dark-bg: #0f172a;
+  --color-dark-card: #1e293b;
+  --color-dark-text: #f1f5f9;
+  --color-dark-border: #334155;
+  
+  --color-light-bg: #f8fafc;
+  --color-light-card: #ffffff;
+  --color-light-text: #0f172a;
+  --color-light-border: #e2e8f0;
+}
+
+@layer base {
+  :root {
+    --bg-color: var(--color-light-bg);
+    --card-color: var(--color-light-card);
+    --text-color: var(--color-light-text);
+    --border-color: var(--color-light-border);
+  }
+
+  html.dark {
+    --bg-color: var(--color-dark-bg);
+    --card-color: var(--color-dark-card);
+    --text-color: var(--color-dark-text);
+    --border-color: var(--color-dark-border);
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+  
+  .dark .glass {
+    @apply bg-slate-800/70 backdrop-blur-md border border-slate-700/50 shadow-lg;
+  }
+
+  .glass-panel {
+    @apply bg-white/90 backdrop-blur-xl border border-slate-200/50 shadow-xl;
+  }
+
+  .dark .glass-panel {
+    @apply bg-slate-900/90 backdrop-blur-xl border border-slate-700/50 shadow-xl;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
